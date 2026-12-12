@@ -22,6 +22,7 @@ jobs:
         run: |
           mkdir site
           if [ -f site.tgz ]; then tar xzf site.tgz -C site; else echo "<p>Coming soon</p>" > site/index.html; fi
+          if [ -d final-cuts-app ]; then cp -r final-cuts-app site/final-cuts-app; fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
